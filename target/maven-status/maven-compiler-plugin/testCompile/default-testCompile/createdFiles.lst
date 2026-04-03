@@ -1,0 +1,3 @@
+com/fullstackcrud/tasktracker/integration/TaskApiIntegrationTest.class
+com/fullstackcrud/tasktracker/controller/TaskControllerTest.class
+com/fullstackcrud/tasktracker/service/TaskServiceImplTest.class

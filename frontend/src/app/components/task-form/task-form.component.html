@@ -1,0 +1,60 @@
+<div class="container page-shell">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="panel-card p-4">
+        <div class="hero-title">Task Detail</div>
+        <h1 class="headline mb-3">{{ taskId ? 'Edit Task' : 'Create Task' }}</h1>
+        <p class="text-muted">Form validation, assignment controls, and category selection live here.</p>
+
+        <form [formGroup]="taskForm" (ngSubmit)="save()">
+          <div class="form-group">
+            <label for="title">Title</label>
+            <input id="title" type="text" class="form-control" formControlName="title">
+          </div>
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" rows="4" class="form-control" formControlName="description"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-4">
+              <label for="priority">Priority</label>
+              <select id="priority" class="form-control" formControlName="priority">
+                <option *ngFor="let priority of priorities" [ngValue]="priority">{{ priority }}</option>
+              </select>
+            </div>
+            <div class="form-group col-md-4">
+              <label for="status">Status</label>
+              <select id="status" class="form-control" formControlName="status">
+                <option *ngFor="let status of statuses" [ngValue]="status">{{ statusLabel(status) }}</option>
+              </select>
+            </div>
+            <div class="form-group col-md-4">
+              <label for="dueDate">Due Date</label>
+              <input id="dueDate" type="date" class="form-control" formControlName="dueDate">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="assigneeId">Assignee</label>
+              <select id="assigneeId" class="form-control" formControlName="assigneeId">
+                <option *ngFor="let user of users" [ngValue]="user.id">{{ user.name }}</option>
+              </select>
+            </div>
+            <div class="form-group col-md-6">
+              <label for="categoryId">Category</label>
+              <select id="categoryId" class="form-control" formControlName="categoryId">
+                <option *ngFor="let category of categories" [ngValue]="category.id">{{ category.name }}</option>
+              </select>
+            </div>
+          </div>
+          <div class="d-flex">
+            <button class="btn btn-dark mr-2" type="submit">{{ taskId ? 'Update Task' : 'Create Task' }}</button>
+            <a class="btn btn-outline-secondary" routerLink="/tasks">Cancel</a>
+          </div>
+        </form>
+
+        <div *ngIf="error" class="alert alert-danger mt-3 mb-0">{{ error }}</div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="container page-shell">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <div class="panel-card p-4 h-100">
+            <div class="hero-title">Basic Authentication</div>
+            <h1 class="headline mb-3">Login</h1>
+            <p class="text-muted">Use email and password to access the task workspace.</p>
+            <form [formGroup]="loginForm" (ngSubmit)="login()">
+              <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" type="email" class="form-control" formControlName="email">
+              </div>
+              <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password" class="form-control" formControlName="password">
+              </div>
+              <button class="btn btn-dark btn-block" type="submit">Login</button>
+            </form>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div class="panel-card p-4 h-100">
+            <div class="hero-title">User Registration</div>
+            <h2 class="headline mb-3">Create Account</h2>
+            <p class="text-muted">Passwords are stored hashed in the backend.</p>
+            <form [formGroup]="registerForm" (ngSubmit)="register()">
+              <div class="form-group">
+                <label for="registerName">Name</label>
+                <input id="registerName" type="text" class="form-control" formControlName="name">
+              </div>
+              <div class="form-group">
+                <label for="registerEmail">Email</label>
+                <input id="registerEmail" type="email" class="form-control" formControlName="email">
+              </div>
+              <div class="form-group">
+                <label for="registerPassword">Password</label>
+                <input id="registerPassword" type="password" class="form-control" formControlName="password">
+              </div>
+              <button class="btn btn-outline-dark btn-block" type="submit">Register</button>
+            </form>
+            <div *ngIf="authError" class="alert alert-danger mt-3 mb-0">{{ authError }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<nav class="navbar navbar-expand-lg navbar-light nav-shell" *ngIf="authService.isAuthenticated()">
+  <a class="navbar-brand" routerLink="/dashboard">Task Tracker</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="mainNav">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/tasks" routerLinkActive="active">Tasks</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/tasks/new" routerLinkActive="active">Create Task</a>
+      </li>
+    </ul>
+    <span class="navbar-text mr-3" *ngIf="authService.getCurrentUserSnapshot() as user">
+      {{ user.name }}
+    </span>
+    <button class="btn btn-outline-dark btn-sm" type="button" (click)="logout()">Logout</button>
+  </div>
+</nav>

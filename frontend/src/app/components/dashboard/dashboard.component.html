@@ -1,0 +1,49 @@
+<div class="container page-shell">
+  <div class="hero-title">Dashboard</div>
+  <h1 class="headline mb-4">Task Summary</h1>
+
+  <div class="row mb-4" *ngIf="summary">
+    <div class="col-sm-6 col-lg-2 mb-3" *ngFor="let card of [
+      { label: 'Total', value: summary.totalTasks },
+      { label: 'To Do', value: summary.todoTasks },
+      { label: 'In Progress', value: summary.inProgressTasks },
+      { label: 'Done', value: summary.completedTasks },
+      { label: 'Overdue', value: summary.overdueTasks },
+      { label: 'High Priority', value: summary.tasksByPriority.HIGH || 0 }
+    ]">
+      <div class="panel-card p-3 metric-card">
+        <div class="metric-label">{{ card.label }}</div>
+        <div class="metric-value">{{ card.value }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" *ngIf="summary">
+    <div class="col-lg-6 mb-4">
+      <div class="panel-card p-4">
+        <h2 class="h4 mb-3">Priority Breakdown</h2>
+        <div class="d-flex justify-content-between py-2 border-bottom">
+          <span>High</span>
+          <strong>{{ summary.tasksByPriority.HIGH || 0 }}</strong>
+        </div>
+        <div class="d-flex justify-content-between py-2 border-bottom">
+          <span>Medium</span>
+          <strong>{{ summary.tasksByPriority.MEDIUM || 0 }}</strong>
+        </div>
+        <div class="d-flex justify-content-between py-2">
+          <span>Low</span>
+          <strong>{{ summary.tasksByPriority.LOW || 0 }}</strong>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6 mb-4">
+      <div class="panel-card p-4">
+        <h2 class="h4 mb-3">Category Breakdown</h2>
+        <div *ngFor="let entry of categoryEntries()" class="d-flex justify-content-between py-2 border-bottom">
+          <span>{{ entry.key }}</span>
+          <strong>{{ entry.value }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
